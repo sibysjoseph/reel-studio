@@ -4,6 +4,10 @@ The memory of this repo. Read it first, update it last.
 
 ## Now
 
+- 2026-12-16: **`video-pipeline` router skill** (`.agents/skills/video-pipeline`): one skill per step of the
+  YouTube pipeline across the project's repos and plugins, free/local GPU first, paid credits last. New:
+  `REEL_ENCODER=nvenc` (h264_nvenc in `render.mjs video`, x264 stays the reproducible default) and Cycles plates
+  select the GPU (OptiX → CUDA/HIP/Metal/oneAPI; `REEL_BLENDER_DEVICE=CPU` to opt out). Untested on a GPU from here.
 - 2026-11-08: **layout QA** (`node core/render.mjs layout-qa <comp> <qa_dir>`, `core/lib/qa-layout.mjs`): every 0.25 s
   the live DOM is checked for text cut off by an `overflow` box or the stage, words split across lines, short text
   that wraps, text over text or over the logo, things outside their `.safe` / `.safe-organic` box, broken images and

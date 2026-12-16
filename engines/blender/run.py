@@ -57,6 +57,31 @@ def toon(color, steps=3):
     return m
 
 
+def use_gpu(scene):
+    """Render Cycles on the GPU when there is one (OptiX first, then CUDA, HIP, Metal, oneAPI).
+    REEL_BLENDER_DEVICE=CPU keeps it on the CPU; factory settings alone would always use the CPU."""
+    if os.environ.get("REEL_BLENDER_DEVICE", "").upper() == "CPU":
+        return
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+    except KeyError:
+        return
+    for kind in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        try:
+            prefs.compute_device_type = kind
+        except TypeError:
+            continue
+        prefs.get_devices()
+        gpus = [d for d in prefs.devices if d.type == kind]
+        if gpus:
+            for d in prefs.devices:
+                d.use = d.type == kind
+            scene.cycles.device = "GPU"
+            print("CYCLES DEVICE", kind, ", ".join(d.name for d in gpus), flush=True)
+            return
+    print("CYCLES DEVICE CPU (no GPU found)", flush=True)
+
+
 def main():
     a = parse()
     w, h = map(int, a.size.split("x"))
@@ -71,6 +96,8 @@ def main():
     engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
     eevee = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"
     scene.render.engine = {"EEVEE": eevee, "CYCLES": "CYCLES", "WORKBENCH": "BLENDER_WORKBENCH"}[a.engine]
+    if a.engine == "CYCLES":
+        use_gpu(scene)
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = a.frames
     scene.view_settings.view_transform = "Standard"  # flat brand colours, not Filmic/AgX

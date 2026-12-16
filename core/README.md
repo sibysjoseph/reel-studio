@@ -25,6 +25,9 @@ node core/render.mjs video  <composition.html> export/<ID>.mp4 --formats all
 
 # Parallel pages (default: auto, up to 4). The output is the same for any N
 node core/render.mjs video  <composition.html> <out.mp4> --workers 4
+# Encode on an NVIDIA GPU (h264_nvenc, same 12M cap; faster, not bit-identical across drivers). Windows: set REEL_ENCODER=nvenc
+REEL_ENCODER=nvenc node core/render.mjs video <composition.html> <out.mp4>
+# Blender Cycles plates pick the GPU themselves (OptiX, then CUDA/HIP/Metal); REEL_BLENDER_DEVICE=CPU to force the CPU
 
 # Motion blur: average 8 subframes per frame in linear light, shutter open half the frame (180°).
 # Fast pushes, whips and spins stop strobing. About 8× the render time; 16 for very fast moves; 1 turns it off.
