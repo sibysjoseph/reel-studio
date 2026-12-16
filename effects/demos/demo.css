@@ -1,0 +1,7 @@
+/* Shared look for the effect previews. */
+:root { --bg: #f3efe7; }
+.demo-label { position: absolute; left: 6%; top: 6.5%; z-index: 99999; font: 800 34px/1 var(--fx-font); letter-spacing: .02em;
+  color: #fff; background: rgba(17,16,20,.78); padding: 16px 24px; border-radius: 999px; }
+.demo-label b { color: #ffcf3d; margin-right: 10px; }
+.demo-head { position: absolute; left: 6%; right: 6%; font: 900 104px/0.95 var(--fx-font); letter-spacing: -0.035em; color: #17161a; }
+.center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }

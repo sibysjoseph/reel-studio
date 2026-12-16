@@ -57,6 +57,15 @@ editorial, kinetic type, retro film, paper collage, each with a working starter.
 checks what the brand's earlier pieces used and pitches 2–3 different directions, so a brand's pieces don't all
 look alike.
 
+## 17 effects, one call each
+
+<p align="center"><img src="docs/media/effects.jpg" alt="Seventeen effects: orbit, couch wall, UI world, frame break, digital zoom, phone mock-up, checklist, headline wall, zoom-through cut, chart grow, pull-back reveal, green screen, paper cut, doodle boil, vertigo, cover story, glass type"></p>
+
+[`effects/`](effects) has seventeen named effects, each one call on the clock (`Effects.vertigo(el, { at: 3.2 })`):
+orbit, couch wall, UI world, frame break, digital zoom, phone mock-up, checklist, headline wall, zoom-through cut,
+chart grow, pull-back reveal, green screen, paper cut, doodle boil, vertigo, cover story and glass type, each with a
+9:16 preview. The `video-effects` skill says which one fits which beat.
+
 ## Engines, all on one clock
 
 <p align="center"><img src="docs/media/engines-strip.jpg" alt="Blender, Three.js, SVG rig and Pixi frames"></p>
@@ -162,12 +171,13 @@ Nothing else needs it, and nothing changes if you never open it. See [`desk/READ
 core/          renderer (HTML → MP4/PNG) and the Studio clock
 engines/       one adapter per engine
 looks/         art directions: neon noir, toon 3D, photoreal, editorial, kinetic type, retro film, paper collage
+effects/       17 effects (orbit, zoom-through cut, vertigo, glass type…), one call each, with previews
 brands/        one folder per brand  (_template to start)
 productions/   one folder per piece  (brief, composition, audio, QA, export)
 scripts/       audio mix, transcription, lip sync, QA, frame tools
 desk/          optional local review app (and its optional reel-desk MCP server)
 AGENTS.md      instructions for every agent (CLAUDE.md imports it)
-.agents/skills setup · make-video · new-brand · pick-engine · scene-3d · character-2d · capture-site · review-desk (optional)
+.agents/skills setup · make-video · new-brand · pick-engine · video-effects · scene-3d · character-2d · capture-site · review-desk (optional)
                (.claude/skills links here, for Claude Code)
 ```
 

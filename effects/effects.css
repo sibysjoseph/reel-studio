@@ -1,0 +1,200 @@
+/* Styles for effects/effects.js. Override the custom properties (or these classes) in a production's own CSS. */
+
+:root {
+  --fx-font: Inter, "Segoe UI", system-ui, sans-serif;
+  --fx-serif: "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;
+  --fx-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* sample content ---------------------------------------------------------- */
+.fx-photo { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 18px; color: #fff;
+  font: 700 28px/1 var(--fx-font); position: relative; overflow: hidden; }
+.fx-photo::before { content: ""; position: absolute; left: 18%; bottom: -12%; width: 64%; height: 70%; border-radius: 50% 50% 0 0;
+  background: rgba(255,255,255,.22); }
+.fx-photo::after { content: ""; position: absolute; left: 38%; top: 16%; width: 24%; aspect-ratio: 1; border-radius: 50%;
+  background: rgba(255,255,255,.28); }
+.fx-ui { background: #fff; color: #16151a; border-radius: 28px; padding: 30px 32px; font: 500 30px/1.25 var(--fx-font);
+  box-shadow: 0 30px 80px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 16px; }
+.fx-ui b { font-weight: 800; font-size: 36px; letter-spacing: -0.01em; }
+.fx-ui small { color: #77737f; font-size: 24px; }
+.fx-ui-bar { display: flex; gap: 10px; } .fx-ui-bar i { width: 16px; height: 16px; border-radius: 50%; background: #e3e0e8; }
+.fx-ui-spark { display: flex; align-items: flex-end; gap: 12px; height: 150px; }
+.fx-ui-spark span { flex: 1; border-radius: 10px 10px 4px 4px; background: linear-gradient(#7c6cff, #4d3df0); }
+.fx-ui-line { height: 18px; border-radius: 9px; background: #ebe8ef; }
+.fx-ui-chat { gap: 14px; } .fx-ui-bubble { align-self: flex-start; background: #efedf3; border-radius: 24px; padding: 16px 22px; }
+.fx-ui-bubble.me { align-self: flex-end; background: #4d3df0; color: #fff; }
+.fx-ui-progress { height: 22px; border-radius: 11px; background: #ebe8ef; overflow: hidden; }
+.fx-ui-progress span { display: block; height: 100%; background: linear-gradient(90deg, #2fbf71, #9be38b); }
+.fx-ui-toggle { flex-direction: row; justify-content: space-between; align-items: center; }
+.fx-ui-switch { width: 96px; height: 54px; border-radius: 27px; background: #2fbf71; position: relative; }
+.fx-ui-switch::after { content: ""; position: absolute; right: 6px; top: 6px; width: 42px; height: 42px; border-radius: 50%; background: #fff; }
+.fx-ui-img { height: 190px; border-radius: 18px; background: linear-gradient(135deg, #ffb36b, #e0476b); }
+.fx-ui-btn { align-self: flex-start; background: #16151a; color: #fff; border-radius: 999px; padding: 16px 34px; font-weight: 700; }
+.fx-ui-big b { font-size: 84px; letter-spacing: -0.03em; color: #2fbf71; }
+.fx-ui-hero { padding: 56px 60px; gap: 24px; } .fx-ui-hero b { font-size: 76px; letter-spacing: -0.03em; line-height: 1; }
+.fx-ui-hero .fx-ui-btn { background: #ff3d2e; font-size: 38px; padding: 22px 46px; }
+
+/* 01 orbit ---------------------------------------------------------------- */
+.fx-orbit { position: absolute; inset: 0; }
+.fx-orbit-card { position: absolute; left: 0; top: 0; border-radius: 26px; overflow: hidden; transform-origin: 50% 50%;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.fx-orbit-center { position: absolute; left: 0; top: 0; }
+
+/* 02 couch wall ----------------------------------------------------------- */
+.fx-room { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+.fx-room-wall { position: absolute; inset: 0 0 26% 0; background:
+  radial-gradient(120% 70% at 50% 30%, color-mix(in srgb, var(--wall) 100%, #fff 0%), color-mix(in srgb, var(--wall) 82%, #000)); }
+.fx-room-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 26%;
+  background: linear-gradient(color-mix(in srgb, var(--floor) 80%, #000), var(--floor)); }
+.fx-room-floor::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: color-mix(in srgb, var(--wall) 70%, #fff); }
+.fx-room-rug { position: absolute; left: 12%; right: 12%; bottom: 5%; height: 9%; border-radius: 50%;
+  background: color-mix(in srgb, var(--wall) 60%, #c47a52); opacity: .8; }
+.fx-couch { position: absolute; left: 110px; width: 860px; top: 1180px; height: 420px; }
+.fx-couch > div { position: absolute; background: var(--couch); }
+.fx-couch-back { left: 50px; right: 50px; top: 0; height: 230px; border-radius: 60px 60px 20px 20px;
+  background: linear-gradient(color-mix(in srgb, var(--couch) 85%, #fff), var(--couch)) !important; }
+.fx-couch-seat { left: 30px; right: 30px; top: 190px; height: 130px; border-radius: 30px; filter: brightness(.88); }
+.fx-couch-cushion { top: 160px; height: 90px; width: 360px; border-radius: 30px; background: color-mix(in srgb, var(--couch) 88%, #fff) !important; }
+.fx-couch-cushion.fx-l { left: 75px; } .fx-couch-cushion.fx-r { right: 75px; }
+.fx-couch-arm { top: 110px; width: 110px; height: 220px; border-radius: 50px 50px 24px 24px; filter: brightness(.8); }
+.fx-couch-arm.fx-l { left: 0; } .fx-couch-arm.fx-r { right: 0; }
+.fx-couch-leg { top: 320px; width: 26px; height: 60px; border-radius: 6px; background: #3b2a1e !important; }
+.fx-couch-leg.fx-l { left: 80px; } .fx-couch-leg.fx-r { right: 80px; }
+.fx-couch-pillow { left: 120px; top: 80px; width: 170px; height: 140px; border-radius: 34px; transform: rotate(-10deg);
+  background: #f3c457 !important; }
+.fx-room-lamp { position: absolute; right: 30px; top: 760px; width: 14px; height: 720px; background: #2a2622; }
+.fx-room-lamp i { position: absolute; left: -90px; top: -110px; width: 190px; height: 130px; background: #f7e7c4;
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+.fx-room-plant { position: absolute; left: 0; top: 1240px; width: 120px; height: 360px;
+  background: radial-gradient(60% 40% at 50% 30%, #3f7a4f, transparent 70%), radial-gradient(40% 30% at 70% 50%, #4f8f5c, transparent 70%); }
+.fx-frame { position: absolute; background: var(--frame); padding: 14px; box-shadow: 0 18px 30px rgba(0,0,0,.28);
+  transform-origin: 50% -30px; }
+.fx-frame-art { width: 100%; height: 100%; border: 16px solid var(--mat); overflow: hidden; background: var(--mat); }
+
+/* 03 ui world ------------------------------------------------------------- */
+.fx-uiworld { position: absolute; inset: 0; overflow: hidden; }
+.fx-uiworld-panel { position: absolute; left: 0; top: 0; }
+
+/* 04 frame break ---------------------------------------------------------- */
+.fx-fbreak { position: absolute; inset: 0; overflow: hidden; }
+.fx-fbreak-card { position: absolute; border: 0 solid #fff; overflow: hidden; background: #fff; }
+.fx-fbreak-shadow { position: absolute; box-shadow: 0 50px 90px rgba(0,0,0,.35); }
+.fx-fbreak-art { position: absolute; }
+.fx-fbreak-subject { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+.fx-fbreak-subject > * { width: 100%; height: 100%; }
+.fx-fbreak-clip { position: absolute; inset: 0; }
+.fx-fbreak-over { filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+
+/* 05 digital zoom --------------------------------------------------------- */
+.fx-dzoom { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.fx-dzoom-box { position: absolute; }
+.fx-dzoom-box i { position: absolute; width: 56px; height: 56px; border: 6px solid var(--fx-accent); }
+.fx-dzoom-box .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; } .fx-dzoom-box .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.fx-dzoom-box .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; } .fx-dzoom-box .br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.fx-dzoom-read { position: absolute; left: 6%; bottom: 24%; font: 700 40px/1 var(--fx-mono); color: var(--fx-accent);
+  text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+.fx-dzoom-rec { position: absolute; right: 6%; top: 12%; font: 700 40px/1 var(--fx-mono); color: #fff; display: flex; gap: 14px; align-items: center;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+.fx-dzoom-rec i { width: 28px; height: 28px; border-radius: 50%; background: #ff3b3b; }
+
+/* 06 phone ---------------------------------------------------------------- */
+.fx-phone-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 2200px; }
+.fx-phone { position: relative; border-radius: 86px; background: var(--fx-body); padding: 20px; transform-style: preserve-3d;
+  box-shadow: inset 0 0 0 4px #3a3d42, inset 0 0 0 8px var(--fx-body), 0 60px 120px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.3); }
+.fx-phone > i { position: absolute; width: 8px; border-radius: 4px; background: #2a2c30; }
+.fx-phone-btn.fx-a { left: -6px; top: 18%; height: 60px; } .fx-phone-btn.fx-b { left: -6px; top: 27%; height: 110px; }
+.fx-phone-btn.fx-c { right: -6px; top: 24%; height: 150px; }
+.fx-phone-screen { position: relative; width: 100%; height: 100%; border-radius: 68px; overflow: hidden; background: #fff; }
+.fx-phone-island { position: absolute; left: 50%; top: 22px; width: 34%; height: 44px; translate: -50% 0; border-radius: 22px; background: #000; z-index: 5; }
+.fx-phone-glint { position: absolute; top: -30%; left: 0; width: 45%; height: 160%; z-index: 6; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); }
+.fx-phone-feed { will-change: transform; }
+.fx-feed { padding: 100px 28px 40px; display: flex; flex-direction: column; gap: 28px; background: #f4f2ef; font-family: var(--fx-font); }
+.fx-feed-head { display: flex; justify-content: space-between; align-items: center; font-size: 44px; }
+.fx-feed-head span { width: 64px; height: 64px; border-radius: 50%; background: #d7d2ca; }
+.fx-feed-card { background: #fff; border-radius: 34px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.fx-feed-img { height: 300px; border-radius: 24px; }
+.fx-feed-card p { height: 20px; border-radius: 10px; background: #e6e2dc; }
+
+/* 07 checklist ------------------------------------------------------------ */
+.fx-check { background: #fff; color: #17161a; border-radius: 40px; padding: 56px 56px 46px; font: 700 50px/1.2 var(--fx-font);
+  box-shadow: 0 40px 100px rgba(0,0,0,.25); display: flex; flex-direction: column; gap: 34px; }
+.fx-check-title { font-size: 34px; letter-spacing: .12em; text-transform: uppercase; color: #8a8590; }
+.fx-check-row { display: flex; align-items: center; gap: 30px; }
+.fx-check-box { width: 78px; height: 78px; flex: none; border-radius: 22px; border: 6px solid #d9d5de; display: grid; place-items: center; }
+.fx-check-box.on { background: var(--fx-accent); border-color: var(--fx-accent); }
+.fx-check-box svg { width: 62px; height: 62px; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.fx-check-box path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fx-check-text { position: relative; }
+.fx-check-strike { position: absolute; left: -6px; right: -6px; top: 55%; height: 7px; border-radius: 4px; background: currentColor;
+  transform-origin: 0 50%; transform: scaleX(0); }
+
+/* 08 headline wall -------------------------------------------------------- */
+.fx-hwall { position: absolute; inset: 0; overflow: hidden; background: #2b2925; }
+.fx-hwall-wall { position: absolute; left: 0; top: 0; }
+.fx-hwall-card { position: absolute; background: var(--fx-paper); color: var(--fx-ink); padding: 34px 36px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.35); font-family: var(--fx-font); }
+.fx-hwall-card small { font: 700 22px/1 var(--fx-mono); letter-spacing: .14em; color: #8b8272; }
+.fx-hwall-card b { font: 800 50px/1.08 var(--fx-font); letter-spacing: -0.02em; }
+.fx-hwall-card.serif b { font: 700 54px/1.06 var(--fx-serif); letter-spacing: -0.01em; }
+.fx-hwall-card p { height: 14px; background: #ddd6c8; border-radius: 3px; } .fx-hwall-card p + p { width: 70%; }
+.fx-hwall-card.marked b { background: linear-gradient(transparent 55%, var(--fx-mark) 55%, var(--fx-mark) 92%, transparent 92%); }
+
+/* 10 chart ---------------------------------------------------------------- */
+.fx-chart { font-family: var(--fx-font); color: var(--fx-ink); }
+.fx-chart-title { font: 800 64px/1.05 var(--fx-font); letter-spacing: -0.02em; margin-bottom: 30px; }
+.fx-chart svg { overflow: visible; display: block; }
+.fx-chart-grid { stroke: var(--fx-muted); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
+.fx-chart-axis { stroke: var(--fx-ink); stroke-width: 4; }
+.fx-chart-bar { fill: var(--fx-muted); } .fx-chart-bar.hi { fill: var(--fx-accent); }
+.fx-chart-label { font: 600 34px var(--fx-font); fill: #7b766e; text-anchor: middle; }
+.fx-chart-value { font: 800 44px var(--fx-font); fill: var(--fx-ink); text-anchor: middle; }
+.fx-chart-value.hi { fill: var(--fx-accent); }
+.fx-chart-line { fill: none; stroke: var(--fx-accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.fx-chart-area { fill: color-mix(in srgb, var(--fx-accent) 18%, transparent); }
+.fx-chart-dot { fill: #fff; stroke: var(--fx-accent); stroke-width: 6; } .fx-chart-dot.hi { fill: var(--fx-accent); }
+
+/* 12 green screen --------------------------------------------------------- */
+.fx-gs-divider { position: absolute; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 20px rgba(0,0,0,.5); }
+
+/* 13 paper cut ------------------------------------------------------------ */
+.fx-paper { position: absolute; inset: 0; overflow: hidden; }
+.fx-paper-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 -6px 6px rgba(60,30,10,.18)) drop-shadow(0 -18px 24px rgba(60,30,10,.18)); }
+.fx-paper-sun { position: absolute; left: 50%; top: 22%; width: 340px; height: 340px; border-radius: 50%;
+  box-shadow: 0 16px 30px rgba(120,60,0,.25); }
+.fx-paper-tag { position: absolute; left: 50%; top: 40%; background: #fffaf0; color: #3a2220; padding: 30px 54px;
+  font: 900 96px/1 var(--fx-font); letter-spacing: -0.02em; box-shadow: 0 16px 28px rgba(60,30,10,.3); }
+.fx-paper-tooth { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: radial-gradient(rgba(90,60,30,.12) 1px, transparent 1.4px); background-size: 6px 6px; }
+
+/* 14 doodle --------------------------------------------------------------- */
+.fx-doodle { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fx-doodle-path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* 15 vertigo -------------------------------------------------------------- */
+.fx-vertigo { position: absolute; inset: 0; overflow: hidden; }
+.fx-vertigo-subject { position: absolute; left: 0; top: 0; aspect-ratio: 0.62; }
+.fx-vertigo-subject > * { width: 100%; height: 100%; }
+
+/* 16 cover story ---------------------------------------------------------- */
+.fx-cover-room { position: absolute; inset: 0; overflow: hidden; }
+.fx-cover, .fx-cover-shadow { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; }
+.fx-cover { overflow: hidden; background: #ddd; }
+.fx-cover-shadow { background: rgba(0,0,0,.6); filter: blur(30px); }
+.fx-cover-photo { position: absolute; inset: 0; }
+.fx-cover-mast { position: absolute; left: 0; right: 0; top: 6.5%; text-align: center; font: 900 300px/0.9 var(--fx-serif);
+  letter-spacing: -0.04em; color: var(--fx-accent); white-space: nowrap; }
+.fx-cover-mast span { display: inline-block; }
+.fx-cover-subject { position: absolute; left: 24%; right: -12%; bottom: 0; height: 88%; }
+.fx-cover-subject > * { width: 100%; height: 100%; }
+.fx-cover-issue { position: absolute; left: 6%; right: 6%; top: 3%; display: flex; justify-content: space-between;
+  font: 700 30px/1 var(--fx-mono); letter-spacing: .1em; color: #fff; }
+.fx-cover-line { position: absolute; left: 6%; max-width: 44%; font: 800 50px/1.05 var(--fx-font); color: #fff; letter-spacing: -0.01em;
+  text-shadow: 0 3px 14px rgba(0,0,0,.4); }
+.fx-cover-line.big { font-size: 74px; }
+.fx-cover-barcode { position: absolute; right: 6%; bottom: 3%; width: 150px; height: 100px; background:
+  repeating-linear-gradient(90deg, #111 0 4px, #fff 4px 7px, #111 7px 9px, #fff 9px 14px); border: 10px solid #fff; }
+
+/* 17 glass type ----------------------------------------------------------- */
+.fx-glass { position: absolute; inset: 0; }
