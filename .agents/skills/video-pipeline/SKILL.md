@@ -34,10 +34,9 @@ script; check back on the result, don't poll or view frames one by one.
 
 ## Local GPU on the PC
 
-- Encode: final encodes with `ffmpeg -c:v h264_nvenc -preset p5 -cq 19` (reel-studio and open-edits default to
-  libx264 on CPU; re-encode or override there).
-- Blender: set Cycles to OptiX (`Preferences → System`, or `cycles.device = 'GPU'` in the scene script); the plate
-  script does not set it.
+- Encode: `REEL_ENCODER=nvenc` makes `core/render.mjs video` encode with h264_nvenc. open-edits still uses libx264:
+  re-encode its finals with `ffmpeg -c:v h264_nvenc -preset p5 -cq 19`.
+- Blender: Cycles plates pick OptiX on the RTX card by themselves (`REEL_BLENDER_DEVICE=CPU` to force CPU).
 - Remotion / Chrome: `--gl=angle` so WebGL uses the GPU; render one beat with `--from/--to` while iterating.
 - Transcription: WhisperX with CUDA (claude-video's installer is untested on Windows; install it with `uv` by hand).
 

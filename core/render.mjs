@@ -413,12 +413,19 @@ async function renderOne(ses, format, output) {
           // aq-mode=3 + light deblock keeps smooth brand gradients from banding/shifting between frames.
           // maxrate/bufsize: clean frames stay at CRF 16 (far under the cap); animated grain/noise alone pushed
           // retro-film to 62 Mbit/s (100 MB for 5 s). Instagram re-encodes to ~3.5 Mbit/s anyway; upload guides say 8–12.
-          "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "16",
+          // REEL_ENCODER=nvenc encodes on an NVIDIA GPU (h264_nvenc): several times faster on long pieces, same
+          // bitrate cap, but the bitstream is not bit-identical across drivers. The default stays x264 (reproducible).
+          ...(process.env.REEL_ENCODER === "nvenc"
+            ? ["-c:v", "h264_nvenc", "-profile:v", "high", "-preset", "p5", "-tune", "hq", "-rc", "vbr", "-cq", "19",
+               "-b:v", "0", "-spatial-aq", "1", "-temporal-aq", "1"]
+            : ["-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "16"]),
           "-maxrate", process.env.REEL_MAXRATE || "12M", "-bufsize", process.env.REEL_BUFSIZE || "24M",
           // sliced-threads + a fixed thread count: x264's default frame threads made the bitstream depend on how fast
           // frames arrived (ffmpeg 9 on macOS: --workers 4 ≠ --workers 1 with identical frames), and auto threads
           // follow the core count. Four slices encode the same everywhere, as fast, ~2% larger.
-          "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1:sliced-threads=1:threads=4", "-g", String(meta.fps * 2),
+          ...(process.env.REEL_ENCODER === "nvenc" ? []
+            : ["-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1:sliced-threads=1:threads=4"]),
+          "-g", String(meta.fps * 2),
           "-pix_fmt", "yuv420p", "-r", String(meta.fps), "-fps_mode", "cfr",
           "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
           ...(opts.audio ? ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "apad", "-shortest"] : []),
