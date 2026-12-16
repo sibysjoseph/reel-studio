@@ -13,6 +13,7 @@ renderer, several engines plugged into one clock, one folder per brand, one fold
 | Making a video, reel, ad or post | `.agents/skills/make-video` (the whole path), then the brand folder |
 | The look (art direction) of a piece: cyberpunk, toon 3D, photoreal, editorial… | `looks/README.md`, `node scripts/looks.mjs <brand>` |
 | Which engine for a look | `.agents/skills/pick-engine` and `engines/README.md` |
+| A named effect (orbit, zoom-through cut, vertigo, glass type… 17 in all) | `.agents/skills/video-effects`, `effects/README.md` |
 | 3D (Three.js, Blender) | `.agents/skills/scene-3d` |
 | A cartoon character or mascot | `.agents/skills/character-2d` |
 | Recording a brand's live website | `.agents/skills/capture-site` |
@@ -25,6 +26,7 @@ renderer, several engines plugged into one clock, one folder per brand, one fold
 |---|---|
 | `core/` | `render.mjs` (HTML → MP4/PNG), `lib/runtime.js` (the `Studio` clock), `lib/base.css` (stage, safe zones). `npm install` here once |
 | `looks/` | Art directions (neon-noir, toon-3d, photoreal, editorial, kinetic-type, retro-film, paper-collage): README, `look.css`, a working `starter.html`; `fx.js` for grain, glitch, scanlines… |
+| `effects/` | 17 effects as one call each on the clock (`effects.js`, `effects.css`), a 9:16 preview of each in `demos/` |
 | `engines/` | One adapter per engine: `three.js`, `pixi.js`, `svg-rig.js`, `lipsync.js`, `capture.mjs`, `blender/` |
 | `.agents/skills/` | The skills (SKILL.md). Codex and Copilot read them here; `.claude/skills` is a symlink to it |
 | `desk/` | *Optional* local review app: player, frame notes, renders, approvals, "Send to agent"; `reel-desk` MCP server (not registered by default). Nothing else depends on it |

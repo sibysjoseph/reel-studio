@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>17 Glass type · effect preview</title>
+<link rel="stylesheet" href="/core/lib/base.css">
+<link rel="stylesheet" href="../effects.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="stage">
+<div class="layer" id="glass"></div>
+<div class="demo-label"><b>17</b>Glass type</div>
+</div>
+<script src="/core/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="/core/lib/runtime.js"></script>
+<script src="../effects.js"></script>
+<script>
+Studio.setup({ width: 1080, height: 1920, fps: 30, duration: 3.5 });
+Effects.glassType("#glass", { text: "GLASS\nTYPE", at: 0.2, duration: 1.2 });
+</script>
+</body>
+</html>

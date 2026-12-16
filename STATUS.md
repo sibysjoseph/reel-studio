@@ -4,6 +4,15 @@ The memory of this repo. Read it first, update it last.
 
 ## Now
 
+- 2026-12-16: **17 effects** (`effects/`, skill `video-effects`): orbit, couch wall, UI world, frame break, digital
+  zoom, phone mock-up, checklist, headline wall, zoom-through cut, chart grow, pull-back reveal, green screen (CbCr
+  keyer with spill suppression), paper cut, doodle boil, vertigo (dolly zoom), cover story, glass type. Each is
+  `Effects.<name>(el, { at, duration, … })` on `Studio.onSeek`, pure in `t`, with neutral sample content and a 9:16
+  preview in `effects/demos/`. Zoom-through and pull-back use MotionMaxxing's measured T11/T12 mechanics. Names came
+  as a list of titles only; how each was read is in `effects/README.md`. Checked: lint clean, every demo renders the
+  same still twice (md5), stills reviewed at four times each, all 17 rendered to MP4 (Linux, headless Chrome).
+  Shipped in the npm package and copied by `init-project.sh`. Not tried yet: on macOS/Windows, or in a real production.
+
 - 2026-11-08: **layout QA** (`node core/render.mjs layout-qa <comp> <qa_dir>`, `core/lib/qa-layout.mjs`): every 0.25 s
   the live DOM is checked for text cut off by an `overflow` box or the stage, words split across lines, short text
   that wraps, text over text or over the logo, things outside their `.safe` / `.safe-organic` box, broken images and

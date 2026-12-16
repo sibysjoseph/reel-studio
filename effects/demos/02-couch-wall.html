@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>02 Couch wall · effect preview</title>
+<link rel="stylesheet" href="/core/lib/base.css">
+<link rel="stylesheet" href="../effects.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<div id="stage">
+<div class="layer" id="room"></div>
+<div class="demo-label"><b>02</b>Couch wall</div>
+</div>
+<script src="/core/node_modules/gsap/dist/gsap.min.js"></script>
+<script src="/core/lib/runtime.js"></script>
+<script src="../effects.js"></script>
+<script>
+Studio.setup({ width: 1080, height: 1920, fps: 30, duration: 4.5 });
+Effects.couchWall("#room", { duration: 4.5, push: 0,
+  frames: [0,1,2,3,4,5,6].map((i) => Effects.sample.photo(i)) });
+</script>
+</body>
+</html>

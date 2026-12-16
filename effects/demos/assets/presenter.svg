@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1040" width="640" height="1040">
+  <!-- A flat illustrated presenter cut-out (transparent background) for the demos. Swap for a real cut-out. -->
+  <defs>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#e0482a"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1b98f"/><stop offset="1" stop-color="#d9956b"/></linearGradient>
+  </defs>
+  <!-- torso -->
+  <path d="M40 1040 C 40 820 90 690 200 640 L 440 640 C 550 690 600 820 600 1040 Z" fill="url(#hood)"/>
+  <path d="M200 640 C 240 700 400 700 440 640 L 420 620 L 220 620 Z" fill="#c63d22"/>
+  <path d="M300 700 L 300 1040 M 340 700 L 340 1040" stroke="#b83820" stroke-width="6"/>
+  <circle cx="300" cy="760" r="9" fill="#fff"/><circle cx="340" cy="760" r="9" fill="#fff"/>
+  <!-- neck -->
+  <path d="M265 520 L 375 520 L 385 640 C 350 668 290 668 255 640 Z" fill="#d28c63"/>
+  <!-- head -->
+  <ellipse cx="320" cy="390" rx="160" ry="185" fill="url(#skin)"/>
+  <ellipse cx="160" cy="410" rx="26" ry="44" fill="#d9956b"/><ellipse cx="480" cy="410" rx="26" ry="44" fill="#d9956b"/>
+  <!-- hair -->
+  <path d="M150 360 C 130 210 230 150 330 160 C 440 168 510 230 490 360 C 470 300 430 262 370 268 C 300 276 230 250 190 300 C 170 320 160 340 150 360 Z" fill="#2b1d16"/>
+  <!-- face -->
+  <ellipse cx="262" cy="400" rx="16" ry="20" fill="#2b1d16"/><ellipse cx="378" cy="400" rx="16" ry="20" fill="#2b1d16"/>
+  <path d="M232 356 Q 262 340 292 354 M 348 354 Q 378 340 408 356" stroke="#2b1d16" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M318 410 Q 306 452 322 462" stroke="#b9764f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M262 492 Q 320 540 380 492" stroke="#7a2f22" stroke-width="12" fill="#fff" stroke-linejoin="round"/>
+  <ellipse cx="222" cy="460" rx="26" ry="14" fill="#f08f86" opacity=".45"/><ellipse cx="418" cy="460" rx="26" ry="14" fill="#f08f86" opacity=".45"/>
+</svg>
